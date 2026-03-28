@@ -9,7 +9,7 @@ import { useFormData } from "../context/FormContext";
 
 export default function Step3() {
   const navigate = useNavigate();
-  const { data, updateData } = useFormData();
+  const { updateData } = useFormData();
 
   const {
     register,

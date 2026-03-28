@@ -1,12 +1,31 @@
 import { createContext, useContext, useState } from "react";
 
 type FormData = {
+  // Step 1
   fullName?: string;
   email?: string;
   mobile?: string;
-  class?: string;
-  board?: string;
-  language?: string;
+  class?: "9" | "10" | "11" | "12";
+  board?: "CBSE" | "ICSE" | "State Board";
+  language?: "English" | "Hindi" | "Hinglish";
+
+  // Step 2
+  subjects?: string[];
+  goal?: "Board Excellence" | "Concept Mastery" | "Competitive Prep";
+  studyHours?: number;
+  scholarship?: boolean;
+  percentage?: number;
+  achievements?: string;
+
+  // Step 3
+  pin?: string;
+  state?: string;
+  city?: string;
+  address?: string;
+  guardianName?: string;
+  guardianMobile?: string;
+  paymentPlan?: "Quarterly" | "Half-Yearly" | "Annual";
+  paymentMode?: "UPI" | "Card" | "NetBanking";
 };
 
 type FormContextType = {

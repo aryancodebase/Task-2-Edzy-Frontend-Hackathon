@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { step1Schema } from "../schemas/step1.schema";
@@ -17,10 +17,10 @@ export default function Step1() {
   } = useForm<Step1FormData>({
     resolver: zodResolver(step1Schema),
     mode: "onChange",
-    defaultValues: data,
+    defaultValues: data as Step1FormData,
   });
 
-  const onSubmit = (values: Step1FormData) => {
+  const onSubmit: SubmitHandler<Step1FormData> = (values) => {
     updateData(values);
     navigate("/step-2");
   };
